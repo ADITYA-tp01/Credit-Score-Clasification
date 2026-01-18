@@ -45,6 +45,15 @@ This project implements a complete credit score classification pipeline that:
 
 ---
 
+## 🤗 Hugging Face Resources
+
+| Resource | Link |
+|----------|------|
+| **Model Card** | [AdityaaXD/credit-score-classifier](https://huggingface.co/AdityaaXD/credit-score-classifier) |
+| **Dataset Card** | [AdityaaXD/Credit-Score-Classification](https://huggingface.co/datasets/AdityaaXD/Credit-Score-Classification) |
+
+---
+
 ## 🖥️ Demo
 
 ### Main Prediction Interface
