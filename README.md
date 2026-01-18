@@ -1,10 +1,11 @@
 # 💳 Credit Score Classification System
 
-A machine learning-powered web application that predicts customer credit scores using advanced classification algorithms. Built with Python, Streamlit, and XGBoost.
+A machine learning-powered web application that predicts customer credit scores using advanced classification algorithms. Built with Python, Streamlit, and Random Forest.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.28%2B-red)
-![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-green)
+![Random Forest](https://img.shields.io/badge/Random%20Forest-Scikit--learn-green)
+![Hugging Face](https://img.shields.io/badge/🤗%20Models-Hugging%20Face-yellow)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
@@ -36,7 +37,7 @@ This project implements a complete credit score classification pipeline that:
 
 ## ✨ Features
 
-- **🤖 Machine Learning Model**: XGBoost classifier trained on comprehensive credit data
+- **🤖 Machine Learning Model**: Random Forest classifier trained on comprehensive credit data
 - **🌐 Interactive Web App**: Modern, responsive Streamlit interface with dark theme
 - **📊 Real-time Predictions**: Instant credit score classification with probability scores
 - **💡 Smart Recommendations**: Tailored suggestions based on prediction outcomes
@@ -129,23 +130,29 @@ Credit Score Classification/
 ├── 📓 Credit_Score_Classification.ipynb  # Jupyter notebook with EDA & training
 ├── 📄 requirements.txt          # Python dependencies
 ├── 📄 README.md                 # This file
-├── 📂 models/                   # Trained model artifacts
-│   ├── final_model.pkl          # XGBoost classifier
-│   ├── scaler.pkl               # Feature scaler
-│   ├── label_encoder.pkl        # Target label encoder
-│   ├── onehot_encoder.pkl       # Categorical encoder
-│   └── feature_info.pkl         # Feature metadata
 ├── 📊 train.csv                 # Training dataset
 ├── 📊 test.csv                  # Test dataset
 └── 📊 submission.csv            # Model predictions
 ```
+
+### 🤗 Model Artifacts (Hosted on Hugging Face)
+
+The trained model artifacts are hosted on [Hugging Face Hub](https://huggingface.co/AdityaaXD/credit-score-classifier) and are automatically downloaded when you run the application:
+
+| File | Description |
+|------|-------------|
+| `models/final_model.pkl` | Random Forest classifier |
+| `models/scaler.pkl` | Feature scaler |
+| `models/label_encoder.pkl` | Target label encoder |
+| `models/feature_info.pkl` | Feature metadata |
+| `models/onehot_encoder.pkl` | Categorical encoder |
 
 ---
 
 ## 🧠 Model Information
 
 ### Algorithm
-- **Model**: XGBoost Classifier
+- **Model**: Random Forest Classifier (n_estimators=100)
 - **Target Classes**: Good, Standard, Poor
 
 ### Feature Engineering
@@ -167,8 +174,9 @@ The model was trained on a comprehensive credit dataset with features covering:
 | Category | Technology |
 |----------|------------|
 | **Language** | Python 3.8+ |
-| **ML Framework** | Scikit-learn, XGBoost |
+| **ML Framework** | Scikit-learn |
 | **Web Framework** | Streamlit |
+| **Model Hosting** | Hugging Face Hub |
 | **Data Processing** | Pandas, NumPy |
 | **Visualization** | Plotly, Matplotlib, Seaborn |
 | **Development** | Jupyter Notebook |

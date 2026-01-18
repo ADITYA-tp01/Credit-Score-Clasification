@@ -10,8 +10,19 @@ import pickle
 import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
+from huggingface_hub import hf_hub_download
 import warnings
 warnings.filterwarnings('ignore')
+
+# Hugging Face Repository Configuration
+HF_REPO_ID = "AdityaaXD/credit-score-classifier"
+MODEL_FILES = [
+    "models/final_model.pkl",
+    "models/scaler.pkl",
+    "models/label_encoder.pkl",
+    "models/feature_info.pkl",
+    "models/onehot_encoder.pkl"
+]
 
 # ==================== PAGE CONFIGURATION ====================
 st.set_page_config(
@@ -322,19 +333,25 @@ st.markdown("""
 # ==================== LOAD MODELS ====================
 @st.cache_resource
 def load_models():
-    """Load all saved models and encoders."""
-    model_dir = Path("models")
+    """Load all saved models and encoders from Hugging Face Hub."""
     
-    with open(model_dir / "final_model.pkl", "rb") as f:
+    # Download model files from Hugging Face
+    model_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/final_model.pkl")
+    scaler_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/scaler.pkl")
+    label_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/label_encoder.pkl")
+    feature_info_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/feature_info.pkl")
+    onehot_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/onehot_encoder.pkl")
+    
+    with open(model_path, "rb") as f:
         model = pickle.load(f)
     
-    with open(model_dir / "scaler.pkl", "rb") as f:
+    with open(scaler_path, "rb") as f:
         scaler = pickle.load(f)
     
-    with open(model_dir / "label_encoder.pkl", "rb") as f:
+    with open(label_encoder_path, "rb") as f:
         label_encoder = pickle.load(f)
     
-    with open(model_dir / "feature_info.pkl", "rb") as f:
+    with open(feature_info_path, "rb") as f:
         feature_info = pickle.load(f)
     
     # Get exact feature names expected by model
@@ -450,7 +467,7 @@ def main():
         model_loaded = True
     except Exception as e:
         st.error(f"⚠️ Error loading models: {str(e)}")
-        st.info("Please ensure all model files are present in the 'models' directory.")
+        st.info("Please ensure you have internet access to download models from Hugging Face Hub.")
         model_loaded = False
         return
     
@@ -683,7 +700,7 @@ def main():
         
         #### 🔬 Technology Stack
         - **Frontend:** Streamlit
-        - **ML Framework:** Scikit-learn / XGBoost
+        - **ML Framework:** Scikit-learn (Random Forest)
         - **Visualization:** Plotly
         - **Data Processing:** Pandas, NumPy
         

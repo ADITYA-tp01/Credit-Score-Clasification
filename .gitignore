@@ -101,8 +101,11 @@ train.csv
 test.csv
 submission.csv
 
-# Model files (exceeds GitHub 100MB limit)
-models/final_model.pkl
+# Model files (now hosted on Hugging Face Hub)
+models/
+
+# Hugging Face cache
+.cache/huggingface/
 
 # Streamlit
 .streamlit/
