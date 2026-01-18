@@ -17,11 +17,11 @@ warnings.filterwarnings('ignore')
 # Hugging Face Repository Configuration
 HF_REPO_ID = "AdityaaXD/credit-score-classifier"
 MODEL_FILES = [
-    "models/final_model.pkl",
-    "models/scaler.pkl",
-    "models/label_encoder.pkl",
-    "models/feature_info.pkl",
-    "models/onehot_encoder.pkl"
+    "final_model.pkl",
+    "scaler.pkl",
+    "label_encoder.pkl",
+    "feature_info.pkl",
+    "onehot_encoder.pkl"
 ]
 
 # ==================== PAGE CONFIGURATION ====================
@@ -336,11 +336,11 @@ def load_models():
     """Load all saved models and encoders from Hugging Face Hub."""
     
     # Download model files from Hugging Face
-    model_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/final_model.pkl")
-    scaler_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/scaler.pkl")
-    label_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/label_encoder.pkl")
-    feature_info_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/feature_info.pkl")
-    onehot_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="models/onehot_encoder.pkl")
+    model_path = hf_hub_download(repo_id=HF_REPO_ID, filename="final_model.pkl")
+    scaler_path = hf_hub_download(repo_id=HF_REPO_ID, filename="scaler.pkl")
+    label_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="label_encoder.pkl")
+    feature_info_path = hf_hub_download(repo_id=HF_REPO_ID, filename="feature_info.pkl")
+    onehot_encoder_path = hf_hub_download(repo_id=HF_REPO_ID, filename="onehot_encoder.pkl")
     
     with open(model_path, "rb") as f:
         model = pickle.load(f)
